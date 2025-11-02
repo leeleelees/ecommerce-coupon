@@ -1,0 +1,20 @@
+CREATE TABLE `coupon` (
+      `id` bigint PRIMARY KEY AUTO_INCREMENT,
+      `name` varchar(255) NOT NULL,
+      `discount_type` varchar(20) NOT NULL DEFAULT 'PERCENTAGE' COMMENT 'PERCENTAGE, FIXED_AMOUNT',
+      `discount_value` decimal NOT NULL,
+      `min_purchase_price` decimal,
+      `max_discount_price` decimal,
+      `expiration_type` varchar(20) NOT NULL COMMENT 'FIXED_PERIOD, FROM_CREATE, FROM_ISSUE',
+      `valid_days` int,
+      `start_date` datetime,
+      `end_date` datetime,
+      `per_user_limit` int NOT NULL DEFAULT 1,
+      `total_quantity` int,
+      `issued_quantity` int NOT NULL DEFAULT 0,
+      `used_quantity` int NOT NULL DEFAULT 0,
+      `target_type` varchar(10) NOT NULL DEFAULT 'ALL' COMMENT 'ALL, CATEGORY, PRODUCT',
+      `status` varchar(10) NOT NULL DEFAULT 'ACTIVE' COMMENT 'ACTIVE, INACTIVE, EXPIRED',
+      `created_at` datetime NOT NULL DEFAULT (current_timestamp),
+      `updated_at` datetime NOT NULL DEFAULT (current_timestamp)
+);
